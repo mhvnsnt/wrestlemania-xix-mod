@@ -14,7 +14,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, wrestlemania-xix-mod]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

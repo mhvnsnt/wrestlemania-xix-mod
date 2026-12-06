@@ -1,0 +1,22 @@
+# CircleCI backup config — mirrors the repo's GitHub Actions Python tool tests
+# (python-tools.yml: python -m unittest discover -s tests, Python 3.12).
+# CircleCI is a PARALLEL BACKUP, not automatic failover: it runs the same
+# check as a second system. It does NOT take over when GitHub Actions dies;
+# nothing here is wired to fail over automatically.
+version: 2.1
+
+jobs:
+  python-tests:
+    docker:
+      - image: cimg/python:3.12
+    steps:
+      - checkout
+      - run:
+          name: Run read-only tool tests
+          command: python -m unittest discover -s tests -v
+
+workflows:
+  version: 2
+  test:
+    jobs:
+      - python-tests
